@@ -292,6 +292,21 @@ const v2='<!-- programme-header:v2 -->', headerBlock=readme.split('\n\n',1)[0]+'
 const firstH1=readme.indexOf('# ICTC —'),roaHeader=readme.indexOf('## Contesto di programma'),threeWays=readme.indexOf('## Da zero: tre percorsi');
 check(readme.startsWith(v2)&&readme.split(v2).length===2&&firstH1===headerBlock.length,'engineer-first: one exact programme v2 header before ICTC title');
 check(['Luke883i/academics','Luke883i/ROA','Luke883i/cora','Repository-local code, evidence, and governance remain authoritative'].every(x=>headerBlock.includes(x)),'programme v2: missing cross-reference or local authority');
+// README research status is repository metadata, not a runtime asset or maturity authority.
+const badgePath='.github/ai-agent-learning.svg';
+function validLearningBadge(readme,svg){
+   const lines=readme.split('\n');
+   const expected='![iKant / CORA - AI-agent self-production learning experiment; ChatGPT Edu / Projects; not production-ready; not an enterprise candidate; not certified]('+badgePath+')';
+   const labels=['AI AGENT LEARNING LAB','iKant / CORA','AI-agent self-production experiment','Host: ChatGPT Edu / Projects','RESEARCH &amp; LEARNING ONLY','NOT PRODUCTION-READY','NOT AN ENTERPRISE CANDIDATE','NOT CERTIFIED'];
+   const visible=[...svg.matchAll(/<text\b[^>]*>([^<]*)<\/text>/g)].map(m=>m[1]);
+   return lines[0]==='<!-- programme-header:v2 -->'&&lines[1]===expected&&lines[2]?.startsWith('> **ROA Research Programme')&&
+     labels.every(x=>visible.includes(x))&&svg.includes('aria-labelledby="title desc"')&&
+     svg.includes('<desc id="desc">RESEARCH &amp; LEARNING ONLY. AI-agent self-production experiment. Host: ChatGPT Edu / Projects. Not production-ready, not an enterprise candidate, not certified.</desc>')&&
+     !/<(?:script|foreignObject)\b|(?:href|src)\s*=|\bon\w+\s*=/i.test(svg);
+ }
+const badgeSvg=await read(badgePath);
+check(validLearningBadge(readme,badgeSvg),'programme learning badge: missing first-visible, accessible or bounded research status');
+
 check(threeWays>firstH1&&roaHeader>threeWays,'engineer-first: product/software/repository routes must precede research framing');
 for(const [label,canonical] of [['Prodotto','docs/PRODUCT.md'],['Software','docs/11_ARCHITECTURE.md'],['Repository','docs/START_HERE.md']]){
  check(new RegExp('\\*\\*'+label+'\\*\\*').test(readme.slice(threeWays,roaHeader))||readme.slice(threeWays,roaHeader).includes('**'+label+':'),`engineer-first: missing ${label} route`);

@@ -1,7 +1,10 @@
 <!-- programme-header:v2 -->
+![iKant / CORA - AI-agent self-production learning experiment; ChatGPT Edu / Projects; not production-ready; not an enterprise candidate; not certified](.github/ai-agent-learning.svg)
 > **ROA Research Programme · AOSP ecosystem** — [Author & programme hub](https://github.com/Luke883i/academics) · [ROA theory](https://github.com/Luke883i/ROA) · [CORA assurance](https://github.com/Luke883i/cora). Every repository is independently readable. Membership does not imply formal derivation, shared runtime, scientific validation, certification, or production readiness. Repository-local code, evidence, and governance remain authoritative.
 
 # ICTC — Integrated Compliance Tower Control
+
+Il badge qualifica il portafoglio come esperimento di apprendimento; `releaseStage=candidate` e il percorso «Enterprise Candidate» indicano lo stadio e i gate ingegneristici interni, non una qualifica enterprise acquisita.
 
 **Experimental prototype · Not enterprise-ready · Not certified**
 
